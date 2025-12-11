@@ -1,0 +1,638 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #7b8a9a 0%, #8a99aa 50%, #99a8b8 100%);
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* 헤더 */
+.game-header {
+  background: #4a5b6d;
+  color: white;
+  padding: 20px 30px;
+  text-align: center;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.game-header h1 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.game-info {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #d5dde5;
+}
+
+.game-info p {
+  margin: 3px 0;
+}
+
+/* 캐러셀 섹션 */
+.carousel-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 40px 20px;
+  position: relative;
+}
+
+/* 화살표 버튼 */
+.arrow-button {
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 24px;
+  color: white;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.arrow-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+.arrow-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* 카드 컨테이너 */
+.cards-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex: 1;
+  max-width: 1000px;
+  position: relative;
+  height: 400px;
+}
+
+/* 카드 아이템 */
+.category-card-item {
+  position: absolute;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.category-card-item.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 왼쪽 작은 카드 */
+.category-card-item.left-small {
+  left: 0;
+  transform: scale(0.75);
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* 중앙 큰 카드 */
+.category-card-item.center-large {
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  z-index: 3;
+}
+
+/* 오른쪽 작은 카드 */
+.category-card-item.right-small {
+  right: 0;
+  transform: scale(0.75);
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* 카드 내부 */
+.card-inner {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  border: 4px solid #a0b5c8;
+  overflow: hidden;
+}
+
+.category-card-item.center-large .card-inner {
+  border-color: #5a7d9a;
+}
+
+.card-inner .ant-card-body {
+  padding: 0;
+}
+
+/* 중앙 카드 - 큰 아이콘 표시 */
+.main-icon-display {
+  padding: 40px 30px 20px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon-box-large {
+  width: 280px;
+  height: 200px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.1);
+  border: 3px solid #d0dae5;
+}
+
+.icon-large {
+  font-size: 80px;
+}
+
+.avatar-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin-top: -25px;
+}
+
+.avatar-icon-large {
+  font-size: 40px;
+}
+
+.card-footer {
+  background: #e8eef5;
+  padding: 15px;
+  text-align: center;
+}
+
+.category-name-large {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* 작은 카드 - 작은 아이콘 표시 */
+.small-icon-display {
+  padding: 25px 20px 15px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-box-small {
+  width: 180px;
+  height: 130px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+  border: 2px solid #d0dae5;
+}
+
+.icon-small {
+  font-size: 50px;
+}
+
+.avatar-small {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  margin-top: -15px;
+}
+
+.avatar-icon-small {
+  font-size: 28px;
+}
+
+.card-footer-small {
+  background: #e8eef5;
+  padding: 10px;
+  text-align: center;
+}
+
+.category-name-small {
+  font-size: 16px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* 페이지 인디케이터 */
+.page-indicator {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: rgba(0, 0, 0, 0.3);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+}
+
+/* 입력 섹션 */
+.answer-section {
+  max-width: 600px;
+  margin: 30px auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.answer-input {
+  flex: 1;
+  font-size: 18px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 2px solid #e2e8f0;
+}
+
+.answer-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.check-button {
+  background: #3b82f6;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 0 35px;
+  height: auto;
+}
+
+.check-button:hover {
+  background: #2563eb;
+}
+
+.feedback {
+  padding: 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease;
+  background: white;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.feedback.correct {
+  background: #d1fae5;
+  color: #065f46;
+  border: 2px solid #10b981;
+}
+
+.feedback.incorrect {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #ef4444;
+}
+
+/* 게임 완료 화면 */
+.game-complete {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 40px 20px;
+}
+
+.complete-card {
+  background: white;
+  border-radius: 24px;
+  padding: 60px 80px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.complete-card h1 {
+  font-size: 42px;
+  color: #2c3e50;
+  margin-bottom: 40px;
+}
+
+.score-summary {
+  margin-bottom: 40px;
+}
+
+.score-summary p {
+  margin: 15px 0;
+  font-size: 24px;
+  color: #34495e;
+}
+
+.final-score {
+  font-size: 32px !important;
+  font-weight: bold;
+  color: #3b82f6 !important;
+}
+
+.total-attempts {
+  font-size: 20px !important;
+  color: #64748b !important;
+}
+
+.accuracy {
+  font-size: 28px !important;
+  font-weight: bold;
+  color: #10b981 !important;
+}
+
+.restart-button {
+  background: #3b82f6;
+  border: none;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 16px 48px;
+  height: auto;
+}
+
+.restart-button:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 15px;
+  }
+
+  .game-header h1 {
+    font-size: 20px;
+  }
+
+  .game-info {
+    font-size: 11px;
+  }
+
+  .carousel-section {
+    padding: 30px 10px;
+  }
+
+  .arrow-button {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .cards-container {
+    height: 320px;
+  }
+
+  .icon-box-large {
+    width: 220px;
+    height: 160px;
+  }
+
+  .icon-large {
+    font-size: 60px;
+  }
+
+  .avatar-large {
+    width: 65px;
+    height: 65px;
+  }
+
+  .avatar-icon-large {
+    font-size: 32px;
+  }
+
+  .category-name-large {
+    font-size: 18px;
+  }
+
+  .icon-box-small {
+    width: 140px;
+    height: 100px;
+  }
+
+  .icon-small {
+    font-size: 40px;
+  }
+
+  .avatar-small {
+    width: 45px;
+    height: 45px;
+  }
+
+  .avatar-icon-small {
+    font-size: 22px;
+  }
+
+  .category-name-small {
+    font-size: 14px;
+  }
+
+  .input-wrapper {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .check-button {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .complete-card {
+    padding: 40px 30px;
+  }
+
+  .complete-card h1 {
+    font-size: 32px;
+  }
+
+  .score-summary p {
+    font-size: 18px;
+  }
+
+  .final-score {
+    font-size: 24px !important;
+  }
+
+  .accuracy {
+    font-size: 22px !important;
+  }
+
+  .restart-button {
+    font-size: 18px;
+    padding: 14px 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-header h1 {
+    font-size: 16px;
+  }
+
+  .carousel-section {
+    padding: 20px 5px;
+  }
+
+  .arrow-button {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .cards-container {
+    height: 260px;
+  }
+
+  .icon-box-large {
+    width: 180px;
+    height: 130px;
+  }
+
+  .icon-large {
+    font-size: 50px;
+  }
+
+  .avatar-large {
+    width: 55px;
+    height: 55px;
+  }
+
+  .avatar-icon-large {
+    font-size: 28px;
+  }
+
+  .category-name-large {
+    font-size: 16px;
+  }
+
+  .icon-box-small {
+    width: 110px;
+    height: 80px;
+  }
+
+  .icon-small {
+    font-size: 32px;
+  }
+
+  .avatar-small {
+    width: 38px;
+    height: 38px;
+  }
+
+  .avatar-icon-small {
+    font-size: 18px;
+  }
+
+  .category-name-small {
+    font-size: 12px;
+  }
+
+  .page-indicator {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .complete-card {
+    padding: 30px 20px;
+  }
+
+  .complete-card h1 {
+    font-size: 28px;
+  }
+
+  .score-summary p {
+    font-size: 16px;
+  }
+
+  .final-score {
+    font-size: 22px !important;
+  }
+
+  .accuracy {
+    font-size: 20px !important;
+  }
+
+  .restart-button {
+    font-size: 16px;
+    padding: 12px 32px;
+  }
+}
